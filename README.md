@@ -41,7 +41,7 @@ php artisan serve --host=127.0.0.1 --port=8001
 ```
 
 Database provisioning, migrations and administrator initialization are controlled
-operations. Review `../docs/P2B_DATABASE_RUNBOOK.md` and the project safety rules
+operations. Review `../hfccf-platform/docs/P2B_DATABASE_RUNBOOK.md` and the project safety rules
 before executing them. Never use V1 or production databases.
 
 ## Testing
@@ -62,7 +62,7 @@ administrator bootstrap and Unicode integration coverage.
 - `app/Support/AuthorizationService.php` — centralized permission resolution.
 - `database/migrations/` — V2 schema migrations only.
 - `tests/` — guarded unit and integration tests.
-- `../docs/` — shared architecture and operational documentation.
+- `../hfccf-platform/docs/` — shared architecture and operational documentation.
 
 ## Security rules
 
