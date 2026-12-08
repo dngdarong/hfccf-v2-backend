@@ -1,59 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HFCCF V2 Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel REST API for the Hope for Cambodian Children Foundation (HFCCF) V2
+selective rebuild.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3+
+- Laravel 13.6.0
+- Laravel Sanctum 4.3.2
+- PostgreSQL 15
+- PHPUnit 12.5.23
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Current foundation
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Versioned API under `/api/v1`.
+- Sanctum first-party SPA session authentication with CSRF protection.
+- Centralized, department-scoped RBAC.
+- User Management and department/role/permission metadata APIs.
+- Fail-closed database safety validation for testing and development targets.
+- Core PostgreSQL schema migrations for departments, users, roles, permissions,
+  assignments and audit logs.
+- Unicode-safe user data and guarded integration tests.
 
-## Learning Laravel
+Sport Player Management and other business modules are planned for later stages.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Local setup
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Copy the credential-free template and create a private `.env` file.
+2. Configure the approved V2 PostgreSQL target. Do not copy V1 credentials.
+3. Install PHP dependencies:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. Start the API on the approved local origin:
 
-## Contributing
+```powershell
+php artisan serve --host=127.0.0.1 --port=8001
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Database provisioning, migrations and administrator initialization are controlled
+operations. Review `../docs/P2B_DATABASE_RUNBOOK.md` and the project safety rules
+before executing them. Never use V1 or production databases.
 
-## Code of Conduct
+## Testing
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Run the guarded test suite against the isolated testing database:
 
-## Security Vulnerabilities
+```powershell
+php artisan test --no-coverage
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The suite includes authentication, RBAC, database constraints, concurrency,
+administrator bootstrap and Unicode integration coverage.
 
-## License
+## Important files
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# hfccf-v2-backend
+- `routes/api.php` — versioned API routes.
+- `app/Support/DatabaseSafetyGuard.php` — database target protection.
+- `app/Support/AuthorizationService.php` — centralized permission resolution.
+- `database/migrations/` — V2 schema migrations only.
+- `tests/` — guarded unit and integration tests.
+- `../docs/` — shared architecture and operational documentation.
+
+## Security rules
+
+- Do not commit `.env`, `.env.testing`, passwords, keys, tokens, database dumps
+  or uploaded files.
+- Do not run migrations, seeders or reset commands against V1 or production.
+- Do not create permanent administrator credentials in source code.
+- Keep `composer.lock` committed for reproducible installations.
+
+## Repository
+
+Local repository branch: `main`.
+
+Remote: `https://github.com/dngdarong/hfccf-v2-backend.git`
